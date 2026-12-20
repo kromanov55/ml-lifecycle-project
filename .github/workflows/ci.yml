@@ -2,6 +2,7 @@ name: Model checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   checks:
@@ -17,7 +18,7 @@ jobs:
         run: pip install -r requirements.lock.txt
       - name: Tests
         run: python -m pytest -q
-      - name: Gate: rejected model
+      - name: 'Gate: rejected model'
         shell: bash
         run: |
           set +e
@@ -26,7 +27,7 @@ jobs:
           set -e
           test "$rc" -eq 2
           test ! -f runtime/runs/ci-baseline/publish.json
-      - name: Gate: approved model
+      - name: 'Gate: approved model'
         run: python -m pipeline.cli run --variant candidate --run-name ci-candidate
       - name: Docker smoke test
         shell: bash
