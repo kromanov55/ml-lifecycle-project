@@ -31,6 +31,7 @@ def write_json(path: Path, data) -> None:
         temp = Path(f.name)
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    temp.chmod(0o644)
     temp.replace(path)
 
 
