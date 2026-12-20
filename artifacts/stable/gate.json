@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "policy": {
+    "version": "1.0",
+    "min_accuracy": 0.75,
+    "min_invalid_rejection": 1.0,
+    "description": "Для учебного прототипа минимум 12 из 16 корректных маршрутов; все невалидные запросы должны быть отклонены."
+  },
+  "metrics": {
+    "accuracy": 0.8125,
+    "f1_macro": 0.8115079365079365,
+    "invalid_rejection": 1.0,
+    "mean_latency_ms": 1.06215
+  },
+  "report_sha256": "8c666204fd9a5c459d52fa54cc47e29f93182c4643b9df42ada660f759e383ab",
+  "model_sha256": "d48958230f1295815029f1a2fdf148a7ff412735542a6b558e85badbf6c60da1"
+}

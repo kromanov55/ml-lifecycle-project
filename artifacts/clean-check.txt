@@ -1,0 +1,21 @@
+Проверка из чистого локального клона исходного commit 9b4103b (новый .venv).
+Вывод фактически выполненной проверки; учебные release IDs создаются заново:
+
+No broken requirements found.
+.............                                                            [100%]
+13 passed in 6.54s
+baseline exit=2
+{
+  "health": {
+    "status": "ok"
+  },
+  "version": "candidate-3d86b6ca84",
+  "prediction": {
+    "label": "access",
+    "confidence": 0.5409,
+    "version": "candidate-3d86b6ca84",
+    "request_id": "9cfb48aa33f749208fd33fbd735d7cfb"
+  },
+  "invalid_status": 422
+}
+clean clone check complete

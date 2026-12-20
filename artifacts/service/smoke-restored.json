@@ -1,0 +1,13 @@
+{
+  "health": {
+    "status": "ok"
+  },
+  "version": "candidate-25bdeecf1b",
+  "prediction": {
+    "label": "access",
+    "confidence": 0.5409,
+    "version": "candidate-25bdeecf1b",
+    "request_id": "588c57b70df0496fb4b8b4e88dcd9b5a"
+  },
+  "invalid_status": 422
+}

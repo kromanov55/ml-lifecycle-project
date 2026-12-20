@@ -1,0 +1,24 @@
+{
+  "dag_id": "ticket_lifecycle",
+  "dag_run_id": "manual__2026-12-20T11:48:43.670860+00:00",
+  "state": "success",
+  "pipeline_run_name": "approved-v1",
+  "tasks": {
+    "prepare": "success",
+    "evaluate": "success",
+    "validate": "success",
+    "publish": "success"
+  },
+  "dependencies": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  }
+}

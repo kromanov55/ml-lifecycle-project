@@ -1,0 +1,22 @@
+{
+  "candidate-25bdeecf1b": {
+    "requests": 10,
+    "status_counts": {
+      "200": 6,
+      "422": 4
+    },
+    "p50_ms": 1.713,
+    "p95_ms": 4.33,
+    "server_error_rate": 0.0
+  },
+  "stable-c173dbe342": {
+    "requests": 2,
+    "status_counts": {
+      "200": 1,
+      "422": 1
+    },
+    "p50_ms": 2.603,
+    "p95_ms": 4.899,
+    "server_error_rate": 0.0
+  }
+}

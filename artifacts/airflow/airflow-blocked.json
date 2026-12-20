@@ -1,0 +1,24 @@
+{
+  "dag_id": "ticket_lifecycle",
+  "dag_run_id": "manual__2026-12-20T11:49:07.210617+00:00",
+  "state": "failed",
+  "pipeline_run_name": "blocked-baseline",
+  "tasks": {
+    "prepare": "success",
+    "evaluate": "success",
+    "validate": "failed",
+    "publish": "upstream_failed"
+  },
+  "dependencies": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  }
+}

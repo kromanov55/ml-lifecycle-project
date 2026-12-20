@@ -1,0 +1,233 @@
+{
+  "metrics": {
+    "accuracy": 0.625,
+    "f1_macro": 0.6321428571428571,
+    "invalid_rejection": 1.0,
+    "mean_latency_ms": 0.3694
+  },
+  "counts": {
+    "valid": 16,
+    "invalid": 4,
+    "by_category": {
+      "normal": 8,
+      "edge": 8,
+      "invalid": 4
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "access",
+      "network",
+      "hardware",
+      "software"
+    ],
+    "values": [
+      [
+        3,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        2
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "e01",
+      "category": "normal",
+      "expected": "access",
+      "predicted": "access",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.554
+    },
+    {
+      "id": "e02",
+      "category": "normal",
+      "expected": "access",
+      "predicted": "access",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.426
+    },
+    {
+      "id": "e03",
+      "category": "edge",
+      "expected": "access",
+      "predicted": "access",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.376
+    },
+    {
+      "id": "e04",
+      "category": "edge",
+      "expected": "access",
+      "predicted": "software",
+      "rejected": false,
+      "correct": false,
+      "latency_ms": 0.339
+    },
+    {
+      "id": "e05",
+      "category": "normal",
+      "expected": "network",
+      "predicted": "hardware",
+      "rejected": false,
+      "correct": false,
+      "latency_ms": 0.369
+    },
+    {
+      "id": "e06",
+      "category": "normal",
+      "expected": "network",
+      "predicted": "network",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.34
+    },
+    {
+      "id": "e07",
+      "category": "edge",
+      "expected": "network",
+      "predicted": "hardware",
+      "rejected": false,
+      "correct": false,
+      "latency_ms": 0.583
+    },
+    {
+      "id": "e08",
+      "category": "edge",
+      "expected": "network",
+      "predicted": "network",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.488
+    },
+    {
+      "id": "e09",
+      "category": "normal",
+      "expected": "hardware",
+      "predicted": "hardware",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.523
+    },
+    {
+      "id": "e10",
+      "category": "normal",
+      "expected": "hardware",
+      "predicted": "network",
+      "rejected": false,
+      "correct": false,
+      "latency_ms": 0.518
+    },
+    {
+      "id": "e11",
+      "category": "edge",
+      "expected": "hardware",
+      "predicted": "hardware",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.367
+    },
+    {
+      "id": "e12",
+      "category": "edge",
+      "expected": "hardware",
+      "predicted": "hardware",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.519
+    },
+    {
+      "id": "e13",
+      "category": "normal",
+      "expected": "software",
+      "predicted": "network",
+      "rejected": false,
+      "correct": false,
+      "latency_ms": 0.367
+    },
+    {
+      "id": "e14",
+      "category": "normal",
+      "expected": "software",
+      "predicted": "software",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.467
+    },
+    {
+      "id": "e15",
+      "category": "edge",
+      "expected": "software",
+      "predicted": "hardware",
+      "rejected": false,
+      "correct": false,
+      "latency_ms": 0.403
+    },
+    {
+      "id": "e16",
+      "category": "edge",
+      "expected": "software",
+      "predicted": "software",
+      "rejected": false,
+      "correct": true,
+      "latency_ms": 0.72
+    },
+    {
+      "id": "e17",
+      "category": "invalid",
+      "expected": null,
+      "predicted": null,
+      "rejected": true,
+      "correct": true,
+      "latency_ms": 0.012
+    },
+    {
+      "id": "e18",
+      "category": "invalid",
+      "expected": null,
+      "predicted": null,
+      "rejected": true,
+      "correct": true,
+      "latency_ms": 0.003
+    },
+    {
+      "id": "e19",
+      "category": "invalid",
+      "expected": null,
+      "predicted": null,
+      "rejected": true,
+      "correct": true,
+      "latency_ms": 0.003
+    },
+    {
+      "id": "e20",
+      "category": "invalid",
+      "expected": null,
+      "predicted": null,
+      "rejected": true,
+      "correct": true,
+      "latency_ms": 0.011
+    }
+  ]
+}

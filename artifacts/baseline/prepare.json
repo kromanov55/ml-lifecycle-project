@@ -1,0 +1,42 @@
+{
+  "git_commit": "44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c",
+  "git_dirty": false,
+  "run_name": "blocked-baseline",
+  "variant": "baseline",
+  "source_sha256": "9f94763b18d5d66c969f2a87bc0d9da9dc3aa5d3ca9252bc11bc18ae98bdd745",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "joblib": "1.5.1",
+    "mlflow": "2.22.1",
+    "fastapi": "0.115.12",
+    "pydantic": "2.11.5",
+    "uvicorn": "0.34.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "requirements_sha256": "8a5c35fe5a6ecc79602e10921a48b2a6ef169161a1d70efb4ac53db4d2d4ed84",
+  "input_hashes": {
+    "train.csv": "24f8210be4e816839f1095d733bac8db132e4c3c5f9e90c0d5912acbbd2dc9bc",
+    "cases.jsonl": "6cf4844228e7879eba321a8c153bd77c2cdbef10f560df82d76d480e83dd7f13",
+    "policy.json": "59a6a8117fafd3803570f94bfe74d6b2cef0262da6b79dcb67f5fad3e09efc3b"
+  },
+  "data_version": "1.0",
+  "eval_version": "1.0",
+  "data_source": "synthetic, manually prepared; 88 labeled tickets",
+  "model_id": "sklearn:LogisticRegression",
+  "seed": 42,
+  "config": {
+    "features": "word-tfidf-v1",
+    "word_ngrams": [
+      1,
+      1
+    ],
+    "classifier": "LogisticRegression",
+    "C": 1.0,
+    "max_iter": 500
+  },
+  "command": "python -m pipeline.cli run --variant baseline --run-name blocked-baseline"
+}

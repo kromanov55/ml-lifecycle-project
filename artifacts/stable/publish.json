@@ -1,0 +1,19 @@
+{
+  "version": "stable-c173dbe342",
+  "variant": "stable",
+  "git_commit": "44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c",
+  "eval_sha256": "6cf4844228e7879eba321a8c153bd77c2cdbef10f560df82d76d480e83dd7f13",
+  "source_sha256": "9f94763b18d5d66c969f2a87bc0d9da9dc3aa5d3ca9252bc11bc18ae98bdd745",
+  "features": "word-char-tfidf-v2",
+  "mlflow_experiment_id": "1",
+  "mlflow_run_id": "c173dbe3427e41b494a9c84e303c552d",
+  "registry_model": "support-ticket-router",
+  "registry_version": 1,
+  "model_sha256": "d48958230f1295815029f1a2fdf148a7ff412735542a6b558e85badbf6c60da1",
+  "metrics": {
+    "accuracy": 0.8125,
+    "f1_macro": 0.8115079365079365,
+    "invalid_rejection": 1.0,
+    "mean_latency_ms": 1.06215
+  }
+}

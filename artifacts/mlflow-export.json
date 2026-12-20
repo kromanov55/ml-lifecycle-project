@@ -1,0 +1,138 @@
+{
+  "experiment_id": "1",
+  "experiment": "support-ticket-routing",
+  "runs": [
+    {
+      "run_id": "25bdeecf1b864a93a744c0e516f4dc04",
+      "status": "FINISHED",
+      "name": "approved-v2",
+      "params": {
+        "features": "char-tfidf-v3",
+        "char_ngrams": "[3, 4]",
+        "classifier": "LogisticRegression",
+        "C": "1.0",
+        "max_iter": "500",
+        "seed": "42",
+        "train_size": "88",
+        "python": "3.12.16"
+      },
+      "metrics": {
+        "accuracy": 0.9375,
+        "f1_macro": 0.9365079365079365,
+        "invalid_rejection": 1.0,
+        "mean_latency_ms": 0.45945
+      },
+      "tags": {
+        "git_commit": "44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c",
+        "git_dirty": "False",
+        "eval_version": "1.0",
+        "data_version": "1.0",
+        "eval_sha256": "6cf4844228e7879eba321a8c153bd77c2cdbef10f560df82d76d480e83dd7f13",
+        "train_sha256": "24f8210be4e816839f1095d733bac8db132e4c3c5f9e90c0d5912acbbd2dc9bc",
+        "source_sha256": "9f94763b18d5d66c969f2a87bc0d9da9dc3aa5d3ca9252bc11bc18ae98bdd745",
+        "variant": "candidate",
+        "command": "python -m pipeline.cli run --variant candidate --run-name approved-v2",
+        "quality_gate": "passed"
+      },
+      "artifacts": [
+        "evaluation",
+        "input",
+        "lineage",
+        "model"
+      ]
+    },
+    {
+      "run_id": "f8def8b27f0342c29f70311d5a23259e",
+      "status": "FINISHED",
+      "name": "blocked-baseline",
+      "params": {
+        "features": "word-tfidf-v1",
+        "word_ngrams": "[1, 1]",
+        "classifier": "LogisticRegression",
+        "C": "1.0",
+        "max_iter": "500",
+        "seed": "42",
+        "train_size": "88",
+        "python": "3.12.16"
+      },
+      "metrics": {
+        "accuracy": 0.625,
+        "f1_macro": 0.6321428571428571,
+        "invalid_rejection": 1.0,
+        "mean_latency_ms": 0.3694
+      },
+      "tags": {
+        "git_commit": "44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c",
+        "git_dirty": "False",
+        "eval_version": "1.0",
+        "data_version": "1.0",
+        "eval_sha256": "6cf4844228e7879eba321a8c153bd77c2cdbef10f560df82d76d480e83dd7f13",
+        "train_sha256": "24f8210be4e816839f1095d733bac8db132e4c3c5f9e90c0d5912acbbd2dc9bc",
+        "source_sha256": "9f94763b18d5d66c969f2a87bc0d9da9dc3aa5d3ca9252bc11bc18ae98bdd745",
+        "variant": "baseline",
+        "command": "python -m pipeline.cli run --variant baseline --run-name blocked-baseline",
+        "quality_gate": "blocked"
+      },
+      "artifacts": [
+        "evaluation",
+        "input",
+        "lineage",
+        "model"
+      ]
+    },
+    {
+      "run_id": "c173dbe3427e41b494a9c84e303c552d",
+      "status": "FINISHED",
+      "name": "approved-v1",
+      "params": {
+        "features": "word-char-tfidf-v2",
+        "word_ngrams": "[1, 2]",
+        "char_ngrams": "[3, 5]",
+        "classifier": "LogisticRegression",
+        "C": "2.0",
+        "max_iter": "500",
+        "seed": "42",
+        "train_size": "88",
+        "python": "3.12.16"
+      },
+      "metrics": {
+        "accuracy": 0.8125,
+        "f1_macro": 0.8115079365079365,
+        "invalid_rejection": 1.0,
+        "mean_latency_ms": 1.06215
+      },
+      "tags": {
+        "git_commit": "44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c",
+        "git_dirty": "False",
+        "eval_version": "1.0",
+        "data_version": "1.0",
+        "eval_sha256": "6cf4844228e7879eba321a8c153bd77c2cdbef10f560df82d76d480e83dd7f13",
+        "train_sha256": "24f8210be4e816839f1095d733bac8db132e4c3c5f9e90c0d5912acbbd2dc9bc",
+        "source_sha256": "9f94763b18d5d66c969f2a87bc0d9da9dc3aa5d3ca9252bc11bc18ae98bdd745",
+        "variant": "stable",
+        "command": "python -m pipeline.cli run --variant stable --run-name approved-v1",
+        "quality_gate": "passed"
+      },
+      "artifacts": [
+        "evaluation",
+        "input",
+        "lineage",
+        "model"
+      ]
+    }
+  ],
+  "registry": [
+    {
+      "name": "support-ticket-router",
+      "version": 2,
+      "run_id": "25bdeecf1b864a93a744c0e516f4dc04",
+      "status": "READY"
+    },
+    {
+      "name": "support-ticket-router",
+      "version": 1,
+      "run_id": "c173dbe3427e41b494a9c84e303c552d",
+      "status": "READY"
+    }
+  ]
+}

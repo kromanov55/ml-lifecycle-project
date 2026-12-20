@@ -1,0 +1,4 @@
+prepare: saved input snapshot (blocked-baseline)
+evaluate: {'accuracy': 0.625, 'f1_macro': 0.6321428571428571, 'invalid_rejection': 1.0, 'mean_latency_ms': 0.3694} (run f8def8b27f0342c29f70311d5a23259e)
+validate: BLOCKED
+quality gate: run blocked-baseline did not meet release policy
