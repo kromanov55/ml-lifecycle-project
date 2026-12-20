@@ -1,0 +1,38 @@
+GitHub Actions — Model checks #2
+Run: https://github.com/kromanov55/ml-lifecycle-project/actions/runs/50622999422
+Job: https://github.com/kromanov55/ml-lifecycle-project/actions/runs/50622999422/job/156204637673
+Commit: d64a5f28e23fe8e4d36c53f2b9a82c19e63b6249
+Status: completed, conclusion: success
+
+Фрагменты фактического лога:
+2026-12-20T12:08:17.8256032Z 13 passed in 4.31s
+2026-12-20T12:08:21.8938040Z evaluate: {'accuracy': 0.625, 'f1_macro': 0.6321428571428571, 'invalid_rejection': 1.0, 'mean_latency_ms': 0.3936} (run 0c6f01efd0e04d9e8cb92b62b07d8eb4)
+2026-12-20T12:08:21.8938514Z validate: BLOCKED
+2026-12-20T12:08:21.8938745Z quality gate: run ci-baseline did not meet release policy
+2026-12-20T12:08:25.6598737Z evaluate: {'accuracy': 0.9375, 'f1_macro': 0.9365079365079365, 'invalid_rejection': 1.0, 'mean_latency_ms': 0.46855} (run bcd4a7e5eadd4020bcc5ee9a8df0055d)
+2026-12-20T12:08:25.6599208Z validate: passed
+2026-12-20T12:08:25.6599437Z publish: active=candidate-bcd4a7e5ea; Registry version=1
+2026-12-20T12:09:28.0072079Z #13 naming to docker.io/library/support-router:d64a5f28e23f done
+2026-12-20T12:09:28.0072405Z #13 unpacking to docker.io/library/support-router:d64a5f28e23f
+2026-12-20T12:09:32.1605169Z #13 unpacking to docker.io/library/support-router:d64a5f28e23f 4.3s done
+2026-12-20T12:09:39.7251669Z INFO:     172.17.0.1:53202 - "GET /health HTTP/1.1" 200 OK
+2026-12-20T12:09:39.7261353Z INFO:     172.17.0.1:53214 - "GET /health HTTP/1.1" 200 OK
+2026-12-20T12:09:39.7261649Z INFO:     172.17.0.1:53214 - "GET /version HTTP/1.1" 200 OK
+2026-12-20T12:09:39.7261944Z INFO:     172.17.0.1:53214 - "POST /predict HTTP/1.1" 200 OK
+2026-12-20T12:09:39.7262265Z INFO:     172.17.0.1:53214 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+
+Smoke-response (container):
+2026-12-20T12:09:39.6953873Z {"status":"ok"}{
+2026-12-20T12:09:39.6954209Z   "health": {
+2026-12-20T12:09:39.6954441Z     "status": "ok"
+2026-12-20T12:09:39.6954659Z   },
+2026-12-20T12:09:39.6954923Z   "version": "candidate-bcd4a7e5ea",
+2026-12-20T12:09:39.6955189Z   "prediction": {
+2026-12-20T12:09:39.6955463Z     "label": "access",
+2026-12-20T12:09:39.6955715Z     "confidence": 0.5409,
+2026-12-20T12:09:39.6956168Z     "version": "candidate-bcd4a7e5ea",
+2026-12-20T12:09:39.6956520Z     "request_id": "d384f1f7deec4cba99f7355c6ae30fcb"
+2026-12-20T12:09:39.6956871Z   },
+2026-12-20T12:09:39.6957083Z   "invalid_status": 422
+2026-12-20T12:09:39.6957338Z }
+2026-12-20T12:09:39.7251289Z INFO:     Started server process [1]

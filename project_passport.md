@@ -5,7 +5,7 @@
 ## Версии и данные
 
 - Репозиторий: https://github.com/kromanov55/ml-lifecycle-project; в случае архивной передачи история включена в архив.
-- Commit исходных экспериментов: `44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c` (рабочая директория без изменений при каждом prepare). Последующие коммиты содержат инструкции, исправление smoke-клиента и подтверждения запуска; код модели и eval не изменены.
+- Commit исходных экспериментов: `44cbeeffbe1da4105dd45bb7fd40fbd1d5190e3c` (рабочая директория без изменений при каждом prepare). Последующие коммиты содержат инструкции, исправление smoke-клиента и синтаксиса CI, подтверждения запусков; код модели и eval не изменены.
 - Python 3.12.16; scikit-learn 1.6.1, numpy 2.2.6, scipy 1.15.3, MLflow 2.22.1, Airflow 2.10.5, FastAPI 0.115.12, joblib 1.5.1. Полный состав в requirements.lock.txt; отдельное окружение Airflow.
 - Данные v1.0: 88 синтетических русскоязычных заявок, по 22 на каждую из 4 очередей. Train SHA256: `24f8210be4e816839f1095d733bac8db132e4c3c5f9e90c0d5912acbbd2dc9bc`. Данные составлены для учебной задачи, без реальных обращений.
 - Eval v1.0: 16 размеченных обращений (8 обычных и 8 пограничных), 4 невалидных. SHA256: `6cf4844228e7879eba321a8c153bd77c2cdbef10f560df82d76d480e83dd7f13`. Проверяется отсутствие точных дублей с train.
@@ -59,7 +59,7 @@ MLflow experiment `support-ticket-routing`, ID 1. Модель Registry: `suppor
 `POST /predict` — категория, уверенность, version, request_id; `GET /health`, `GET /version`. Пустой и поврежденный текст дают 422, тело сверх лимита — 413, модель не вызывается на невалидном вводе. Настройки через переменные окружения.
 
 - 13 тестов pytest прошли (API, невалидные входы, gate, проверка хеша release). Локальный smoke прошел на реально поднятом uvicorn. Проверка повторена на чистом локальном клоне с новым venv: зависимости, 13 тестов, блокировка baseline и выпуск candidate, smoke. [Вывод](artifacts/clean-check.txt).
-- Dockerfile и GitHub Actions подготовлены: сборка `support-router:<12-символьный commit>`, read-only mount артефактов, smoke-test HTTP. **Docker daemon и авторизованный удаленный репозиторий пока недоступны; образ не собран в текущей среде, статус GitHub Actions не подтвержден.** Эти две проверки предусмотрены в CI и должны пройти на GitHub после push.
+- GitHub Actions: [успешный запуск Model checks #2](https://github.com/kromanov55/ml-lifecycle-project/actions/runs/50622999422), commit `d64a5f28e23fe8e4d36c53f2b9a82c19e63b6249`. На GitHub runner прошли установка зависимостей, все 13 тестов, блокировка baseline и выпуск candidate с accuracy 0,9375. Docker-образ `support-router:d64a5f28e23f` собран; контейнер с read-only артефактами ответил на /health, /version и /predict (200), пустой ввод отклонен (422). [Вывод CI](artifacts/ci-check.txt). Образ собирается в CI, не публикуется в контейнерный Registry.
 - Откат действительно выполнен: с [candidate v2](artifacts/service/smoke-candidate.json) на [stable v1](artifacts/service/smoke-rollback.json) путем переключения active.json и рестарта, затем [возвращен v2](artifacts/service/smoke-restored.json). Все три smoke-теста: health=ok, маршрут access, правильная версия, запрос с пустым вводом — 422.
 
 ## Эксплуатация

@@ -173,7 +173,7 @@ docker run --rm --name router -p 8000:8000 \
 python -m scripts.smoke
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) запускает pytest, проверяет блокировку baseline и выпуск кандидата, собирает образ и проверяет HTTP-запросы к запущенному контейнеру. Срабатывает при push и pull request, не требует дополнительных secrets. Номер тега образа в CI соответствует первым 12 символам SHA проверяемого commit.
+GitHub Actions (`.github/workflows/ci.yml`) запускает pytest, проверяет блокировку baseline и выпуск кандидата, собирает образ и проверяет HTTP-запросы к запущенному контейнеру. Срабатывает при push, pull request или ручном запуске, не требует дополнительных secrets. Номер тега образа в CI соответствует первым 12 символам SHA проверяемого commit. [Последний проверенный запуск](https://github.com/kromanov55/ml-lifecycle-project/actions/runs/50622999422) — success, фактический тег `support-router:d64a5f28e23f`.
 
 ## Наблюдение за качеством и безопасностью
 
