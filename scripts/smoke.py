@@ -9,7 +9,7 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--version")
     args = parser.parse_args()
-    with httpx.Client(base_url=args.url, timeout=5) as client:
+    with httpx.Client(base_url=args.url, timeout=5, trust_env=False) as client:
         health = client.get("/health")
         version = client.get("/version")
         good = client.post("/predict", json={"text": "Забыл пароль от учетной записи"})
