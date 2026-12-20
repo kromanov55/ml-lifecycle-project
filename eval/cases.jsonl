@@ -1,0 +1,20 @@
+{"id": "e01", "payload": {"text": "Пароль просрочен, в учетку не пускает"}, "expected": "access", "category": "normal"}
+{"id": "e02", "payload": {"text": "После переезда в другой отдел отобрали разрешения на папку"}, "expected": "access", "category": "normal"}
+{"id": "e03", "payload": {"text": "Блокировка учетки, надо разблокировать"}, "expected": "access", "category": "edge"}
+{"id": "e04", "payload": {"text": "Нужны полномочия для согласования заявки"}, "expected": "access", "category": "edge"}
+{"id": "e05", "payload": {"text": "Отваливается впн и соединение приходится поднимать заново"}, "expected": "network", "category": "normal"}
+{"id": "e06", "payload": {"text": "Из переговорной нет интернета по беспроводной сети"}, "expected": "network", "category": "normal"}
+{"id": "e07", "payload": {"text": "Пинги до маршрутизатора с большими потерями"}, "expected": "network", "category": "edge"}
+{"id": "e08", "payload": {"text": "Браузер запускается нормально, только все сайты недоступны"}, "expected": "network", "category": "edge"}
+{"id": "e09", "payload": {"text": "У ноутбука треснул экран"}, "expected": "hardware", "category": "normal"}
+{"id": "e10", "payload": {"text": "Батарейка разряжается за десять минут"}, "expected": "hardware", "category": "normal"}
+{"id": "e11", "payload": {"text": "В принтере кончился тонер"}, "expected": "hardware", "category": "edge"}
+{"id": "e12", "payload": {"text": "Зарядку воткнул, индикатор не загорается"}, "expected": "hardware", "category": "edge"}
+{"id": "e13", "payload": {"text": "После апдейта эксель падает"}, "expected": "software", "category": "normal"}
+{"id": "e14", "payload": {"text": "Нужна установка свежей версии редактора документов"}, "expected": "software", "category": "normal"}
+{"id": "e15", "payload": {"text": "В презентации сломалось форматирование"}, "expected": "software", "category": "edge"}
+{"id": "e16", "payload": {"text": "Камера исправна, но программа конференций постоянно вылетает"}, "expected": "software", "category": "edge"}
+{"id": "e17", "payload": {"text": "    "}, "expected": null, "category": "invalid"}
+{"id": "e18", "payload": {"text": 42}, "expected": null, "category": "invalid"}
+{"id": "e19", "payload": {"text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "expected": null, "category": "invalid"}
+{"id": "e20", "payload": {"text": "тест\u0000запрос"}, "expected": null, "category": "invalid"}
