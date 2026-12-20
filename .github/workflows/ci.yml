@@ -1,0 +1,42 @@
+name: Model checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Install
+        run: pip install -r requirements.lock.txt
+      - name: Tests
+        run: python -m pytest -q
+      - name: Gate: rejected model
+        shell: bash
+        run: |
+          set +e
+          python -m pipeline.cli run --variant baseline --run-name ci-baseline
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          test ! -f runtime/runs/ci-baseline/publish.json
+      - name: Gate: approved model
+        run: python -m pipeline.cli run --variant candidate --run-name ci-candidate
+      - name: Docker smoke test
+        shell: bash
+        run: |
+          set -e
+          docker build -t support-router:${GITHUB_SHA::12} .
+          docker run -d --name router -p 8000:8000 -v "$PWD/runtime/releases:/app/runtime/releases:ro" support-router:${GITHUB_SHA::12}
+          trap 'docker logs router; docker rm -f router' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8000/health; then break; fi
+            sleep 2
+          done
+          python -m scripts.smoke
