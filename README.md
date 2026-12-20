@@ -46,7 +46,7 @@ DAG `ticket_lifecycle` вызывает те же четыре шага пайп
 Проверено в чистом локальном клоне на Linux, Python 3.12.16; GPU и API-ключи не нужны. Для запуска рекомендуется около 4 ГБ RAM и 2 ГБ свободного места для двух виртуальных окружений и локальных артефактов. Airflow и сервис можно запускать по очереди. Команды ниже рассчитаны на Bash (Linux/macOS или WSL).
 
 ```bash
-git clone REPOSITORY_URL ml-lifecycle-project  # подставить адрес GitHub
+git clone https://github.com/kromanov55/ml-lifecycle-project.git
 cd ml-lifecycle-project
 python3.12 -m venv .venv
 source .venv/bin/activate
